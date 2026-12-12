@@ -31,6 +31,7 @@ jobs:
           source ~/.nvm/nvm.sh &&
           nvm use default &&
           yarn install --frozen-lockfile &&
+          yarn lint &&
           yarn build &&
           yarn generate:pdf &&
           (pm2 restart brandonodom.com || pm2 start yarn --name "brandonodom.com" -- start)

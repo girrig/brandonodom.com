@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 const Navbar = () => {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [lastPathname, setLastPathname] = useState(pathname);
   // The hamburger only exists on mobile, where there is no hover, so the
   // animation is driven by a tap instead
   const menuIconRef = useRef<IconHandle>(null);
@@ -47,9 +48,10 @@ const Navbar = () => {
   }, [isMenuOpen]);
 
   // Close mobile menu when we switch pages
-  useEffect(() => {
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
     setIsMenuOpen(false);
-  }, [pathname]);
+  }
 
   // Close mobile menu when screen resizes to desktop
   useEffect(() => {
