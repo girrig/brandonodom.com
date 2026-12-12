@@ -1,7 +1,8 @@
 import { Globe, Mail, MapPin, Phone } from "lucide-react";
 
 // Black and white only. This lives on the site but is not part of it, and it
-// also renders /resume-print, the source for the downloadable PDF.
+// also renders /print/resume, the source for the downloadable PDF.
+// CVContent.tsx repeats every entry here, so edits go in both.
 const ResumeContent = () => {
   return (
     <>
@@ -191,34 +192,6 @@ const ResumeContent = () => {
               Designed user interfaces for human-factors studies on robot
               teleoperation, measuring how different designs affected operator
               performance
-            </li>
-          </ul>
-        </div>
-
-        <div className="mb-5">
-          <div className="break-inside-avoid">
-            <div className="flex flex-wrap justify-between items-baseline gap-x-4 break-after-avoid">
-              <h4 className="text-lg font-semibold text-black">IT Intern</h4>
-              <span className="shrink-0 text-sm text-neutral-800 tabular-nums">
-                May 2012 - Jul 2012; May 2013 - Jul 2013
-              </span>
-            </div>
-            <div className="text-sm font-medium text-black mb-2 break-after-avoid">
-              St. Stanislaus College
-            </div>
-          </div>
-          <ul className="text-sm text-neutral-800 space-y-1 pl-4 list-disc leading-normal">
-            <li>
-              Set up a computer lab from scratch, cloning drives and
-              standardizing configurations across every machine
-            </li>
-            <li>
-              Upgraded hardware and software across lab, teacher, and faculty
-              computers campus-wide
-            </li>
-            <li>
-              Onboarded teachers onto the PowerGrade grading system, creating
-              and configuring their accounts
             </li>
           </ul>
         </div>
@@ -431,55 +404,6 @@ const ResumeContent = () => {
               Lab)
             </li>
           </ul>
-        </div>
-      </div>
-
-      {/* Publications Section */}
-      <div className="mb-8">
-        <h3 className="text-base font-bold uppercase tracking-[0.15em] mb-3 text-black border-b border-neutral-300 pb-2 break-after-avoid">
-          Publications
-        </h3>
-
-        <div className="space-y-3">
-          <div className="flex justify-between items-baseline gap-x-4 break-after-avoid">
-            <div>
-              <h4 className="text-lg font-semibold text-black">
-                &quot;Therabot™: A Robotic Support Companion&quot;
-              </h4>
-              <p className="text-sm text-neutral-800 leading-relaxed">
-                Darrow, Sarah, Aaron Kimbrell, Nikhil Lokhande, Nicholas
-                Dinep-Schneider, T. J. Ciufo,{" "}
-                <span className="font-semibold">Brandon Odom</span>, Zachary
-                Henkel, and Cindy L. Bethel. &quot;Therabot™: A Robotic Support
-                Companion.&quot; In Companion of the 2018 ACM/IEEE International
-                Conference on Human-Robot Interaction, pp. 37-37. ACM, 2018.
-              </p>
-            </div>
-            <span className="shrink-0 text-sm text-neutral-800 tabular-nums">
-              2018
-            </span>
-          </div>
-
-          <div className="flex justify-between items-baseline gap-x-4 break-after-avoid">
-            <div>
-              <h4 className="text-lg font-semibold text-black">
-                &quot;ANVEL-ROS: The integration of the robot operating system
-                with a high-fidelity simulator.&quot;
-              </h4>
-              <p className="text-sm text-neutral-800 leading-relaxed">
-                Hudson, Christopher R., Alexander Lalejini,{" "}
-                <span className="font-semibold">Brandon Odom</span>, Cindy L.
-                Bethel, Daniel W. Carruth, Phillip J. Durst, and Christopher
-                Goodin. &quot;ANVEL-ROS: The integration of the robot operating
-                system with a high-fidelity simulator.&quot; In Proceedings of
-                the Ground Vehicle Systems Engineering and Technology Symposium,
-                p. 378. 2015.
-              </p>
-            </div>
-            <span className="shrink-0 text-sm text-neutral-800 tabular-nums">
-              2015
-            </span>
-          </div>
         </div>
       </div>
     </>

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer";
 
 /**
- * Renders /resume-print to public/resume/Brandon_Odom_Resume.pdf, which is
+ * Renders /print/resume and /print/cv to PDFs in public/resume/, which are
  * gitignored and regenerated on every deploy.
  *
  * Must run BEFORE the app server starts: `next start` snapshots public/ at
@@ -18,14 +18,18 @@ import puppeteer from "puppeteer";
  */
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = join(ROOT, "public", "resume", "Brandon_Odom_Resume.pdf");
+const OUT_DIR = join(ROOT, "public", "resume");
+const PDFS = [
+  { path: "/print/resume", file: "Brandon_Odom_Resume.pdf" },
+  { path: "/print/cv", file: "Brandon_Odom_CV.pdf" },
+];
 const PORT = process.env.PDF_PORT ?? "3999";
 
 async function waitForServer(origin, timeoutMs = 60_000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     try {
-      if ((await fetch(`${origin}/resume-print`)).ok) return;
+      if ((await fetch(`${origin}/print/resume`)).ok) return;
     } catch {
       // not up yet
     }
@@ -34,7 +38,7 @@ async function waitForServer(origin, timeoutMs = 60_000) {
   throw new Error(`No server answering at ${origin} after ${timeoutMs}ms`);
 }
 
-async function renderTo(origin) {
+async function render(url) {
   const browser = await puppeteer.launch({
     headless: true,
     args: ["--no-sandbox", "--disable-setuid-sandbox"],
@@ -43,7 +47,7 @@ async function renderTo(origin) {
   try {
     const page = await browser.newPage();
     await page.setViewport({ width: 1024, height: 768 });
-    await page.goto(`${origin}/resume-print`, { waitUntil: "networkidle0" });
+    await page.goto(url, { waitUntil: "networkidle0" });
 
     // Required: the fonts are `font-display: block`, so without this the PDF
     // renders before they load and comes out blank.
@@ -79,10 +83,12 @@ const server = existing
 
 try {
   await waitForServer(origin);
-  const pdf = await renderTo(origin);
-  await mkdir(dirname(OUT), { recursive: true });
-  await writeFile(OUT, pdf);
-  console.log(`Wrote ${OUT} (${pdf.length} bytes)`);
+  await mkdir(OUT_DIR, { recursive: true });
+  for (const { path, file } of PDFS) {
+    const pdf = await render(`${origin}${path}`);
+    await writeFile(join(OUT_DIR, file), pdf);
+    console.log(`Wrote ${file} (${pdf.length} bytes)`);
+  }
 } finally {
   server?.kill();
 }

@@ -6,12 +6,12 @@ import {
 } from "@animateicons/react/lucide";
 import { useRef } from "react";
 
-const DownloadButton = () => {
+const DownloadButton = ({ href }: { href: string }) => {
   const iconRef = useRef<DownloadIconHandle>(null);
 
   return (
     <a
-      href="/resume/Brandon_Odom_Resume.pdf"
+      href={href}
       download
       onMouseEnter={() => iconRef.current?.startAnimation()}
       onMouseLeave={() => iconRef.current?.stopAnimation()}

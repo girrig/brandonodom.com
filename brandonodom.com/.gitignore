@@ -17,8 +17,9 @@
 /.next/
 /out/
 
-# generated at deploy time from /resume-print by scripts/generate-resume-pdf.mjs
+# generated at deploy time from the print pages by scripts/generate-resume-pdf.mjs
 /public/resume/Brandon_Odom_Resume.pdf
+/public/resume/Brandon_Odom_CV.pdf
 
 # production
 /build

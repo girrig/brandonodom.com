@@ -66,9 +66,12 @@ const Navbar = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  // The CV shares the Resume/CV link, so both highlight it
+  const activePath = pathname === "/cv" ? "/resume" : pathname;
+
   // Helper function to determine link styling based on the current page
   const getLinkStyling = (path: string, isMobile = false) => {
-    const isActive = pathname === path;
+    const isActive = activePath === path;
     return `relative ${
       isMobile ? "py-2.5 text-base w-full" : "px-1 py-2 text-sm"
     } transition-colors ${
@@ -93,7 +96,7 @@ const Navbar = () => {
         </div>
 
         {/* Right side: Desktop Navigation Links */}
-        <nav className="flex max-sm:hidden items-center space-x-8">
+        <nav className="flex max-sm:hidden items-center space-x-5 md:space-x-8">
           <Link href="/" className={getLinkStyling("/")}>
             About Me
             {pathname === "/" && (
@@ -107,8 +110,8 @@ const Navbar = () => {
             )}
           </Link>
           <Link href="/resume" className={getLinkStyling("/resume")}>
-            Resume
-            {pathname === "/resume" && (
+            Resume/CV
+            {activePath === "/resume" && (
               <div className="absolute bottom-0 left-0 w-full h-px bg-ink" />
             )}
           </Link>
@@ -187,8 +190,8 @@ const Navbar = () => {
               )} text-right mb-1.5 relative group`}
             >
               <span className="relative inline-block">
-                Resume
-                {pathname === "/resume" && (
+                Resume/CV
+                {activePath === "/resume" && (
                   <div className="absolute -bottom-1.5 -left-1 right-0 h-px bg-ink" />
                 )}
               </span>
