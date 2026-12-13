@@ -8,12 +8,14 @@ const ResumeContent = () => {
     <>
       {/* Masthead */}
       <div className="mb-12">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
           <div>
-            <h2 className="text-4xl font-medium tracking-tight text-black mb-1">
+            <h2 className="text-4xl font-medium tracking-tight text-black mb-1 print:[word-spacing:0.05em]">
               Brandon Odom
             </h2>
-            <h2 className="text-xl text-neutral-600">Software Engineer</h2>
+            <h2 className="text-base sm:text-xl text-neutral-600">
+              Backend &amp; Cloud Software Engineer
+            </h2>
           </div>
 
           {/* Contact details */}
@@ -42,7 +44,7 @@ const ResumeContent = () => {
             </div>
             <div className="flex items-center">
               <MapPin className="w-4 h-4 mr-2 shrink-0 text-neutral-500" />
-              Austin, Texas
+              Bay St. Louis, Mississippi
             </div>
           </div>
         </div>
@@ -50,7 +52,7 @@ const ResumeContent = () => {
 
       {/* Experience Section */}
       <div className="mb-8">
-        <h3 className="text-base font-bold uppercase tracking-[0.15em] mb-3 text-black border-b border-neutral-300 pb-2 break-after-avoid">
+        <h3 className="text-base font-bold uppercase tracking-[0.15em] print:tracking-wider mb-3 text-black border-b border-neutral-300 pb-2 break-after-avoid">
           Professional Experience
         </h3>
 
@@ -58,7 +60,7 @@ const ResumeContent = () => {
           <div className="break-inside-avoid">
             <div className="flex flex-wrap justify-between items-baseline gap-x-4 mb-1 break-after-avoid">
               <h4 className="text-lg font-semibold text-black">
-                Fullstack Software Engineer
+                Full-Stack Software Engineer
               </h4>
               <span className="shrink-0 text-sm text-neutral-800 tabular-nums">
                 Nov 2024 - Present
@@ -70,25 +72,32 @@ const ResumeContent = () => {
           </div>
           <ul className="text-sm text-neutral-800 space-y-1 pl-4 list-disc leading-normal">
             <li>
-              Leading the end-to-end website redesign for a B2B industrial metal
-              products company as the sole engineer and designer, replacing an
-              outdated legacy platform
+              Designed and built a full-stack website end to end for a B2B
+              industrial metals company as the sole engineer, using Next.js,
+              React, TypeScript, and Tailwind to replace a legacy platform
             </li>
             <li>
-              Designing the full user experience and a modern, responsive
-              interface from scratch
+              Chose Sanity as the CMS so non-technical salespeople could run the
+              catalog themselves, modeling 51 products whose specs combine into
+              57,000+ configurations
             </li>
             <li>
-              Building a searchable product catalog with technical
-              specifications and direct online ordering
+              Automated a daily sync with Vercel cron jobs and secured API
+              routes that generates every valid configuration from Sanity and
+              updates the Algolia search indexes
             </li>
             <li>
-              Creating quote-request and contact forms that route customer
-              inquiries to the sales team
+              Cut the largest catalog payloads from ~32 MB to ~2.6 MB with a
+              custom compact encoding
             </li>
             <li>
-              Integrating a headless CMS so the business can manage products and
-              content without a developer
+              Built the quote-request flow with Next.js server actions, saving
+              each customer&apos;s products, specs, and quantities to Sanity for
+              the sales team to price
+            </li>
+            <li>
+              Used AI coding tools (Claude Code) every day, reviewing all
+              generated code before it shipped
             </li>
           </ul>
         </div>
@@ -107,8 +116,8 @@ const ResumeContent = () => {
           </div>
           <ul className="text-sm text-neutral-800 space-y-1 pl-4 list-disc leading-normal">
             <li>
-              Relocated home to provide care for an aging family member during a
-              period of medical need; returned to software engineering in 2024
+              Moved home to care for an aging family member; returned to
+              software engineering in 2024
             </li>
           </ul>
         </div>
@@ -120,7 +129,7 @@ const ResumeContent = () => {
                 Software Development Engineer
               </h4>
               <span className="shrink-0 text-sm text-neutral-800 tabular-nums">
-                Sept 2019 - Jul 2022
+                Sep 2019 - Jul 2022
               </span>
             </div>
             <div className="text-sm font-medium text-black mb-2 break-after-avoid">
@@ -130,28 +139,32 @@ const ResumeContent = () => {
           <ul className="text-sm text-neutral-800 space-y-1 pl-4 list-disc leading-normal">
             <li>
               Became AWS CodeStar&apos;s primary engineer in just five months,
-              maintaining the live service through patches and version upgrades
+              maintaining the live service and serving as the org-wide point of
+              contact for security and compliance questions
             </li>
             <li>
-              Created and maintained 40+ project templates that helped CodeStar
-              users bootstrap new projects
-            </li>
-            <li>
-              Served as CodeStar&apos;s org-wide point of contact, fielding
-              functionality, compliance, and security questions from teams
-              across Amazon
-            </li>
-            <li>
-              Contributed to CodeCatalyst, CodeStar&apos;s successor,
-              influencing blueprint design and building internal tooling
+              Updated and maintained 40+ ready-to-run project templates that
+              used CloudFormation to set up AWS Code Suite pipelines, IAM, S3,
+              and EC2, Elastic Beanstalk, or Lambda hosting
             </li>
             <li>
               Partnered with the region-build team to expand CodeStar to an
               additional AWS region
             </li>
             <li>
-              Resolved critical security issues and maintained runbooks,
-              scripts, and wikis while serving in the on-call rotation
+              Contributed to the early design of CodeCatalyst, CodeStar&apos;s
+              successor, pushing for community-maintained templates, writing
+              routing code, and documenting the service
+            </li>
+            <li>
+              Resolved critical security issues while on call, tracing failures
+              with CloudWatch dashboards and log queries, and maintained
+              runbooks, scripts, and wikis
+            </li>
+            <li>
+              Stepped in while off call to help a senior engineer deploy
+              CodeStar&apos;s Log4j security fix, then took over managing the
+              remaining deployments
             </li>
           </ul>
         </div>
@@ -180,9 +193,9 @@ const ResumeContent = () => {
           </div>
           <ul className="text-sm text-neutral-800 space-y-1 pl-4 list-disc leading-normal">
             <li>
-              Built the ANVEL-ROS bridge, exchanging video, sensor data, and
-              control commands between the ROS framework and the ANVEL simulator
-              in real time
+              Built ANVEL-ROS, a real-time bridge that passed video, sensor
+              data, and control commands between the Robot Operating System
+              (ROS) and the ANVEL vehicle simulator
             </li>
             <li>
               Validated ANVEL&apos;s simulation accuracy by running identical
@@ -199,150 +212,50 @@ const ResumeContent = () => {
 
       {/* Skills Section */}
       <div className="mb-8">
-        <h3 className="text-base font-bold uppercase tracking-[0.15em] mb-3 text-black border-b border-neutral-300 pb-2 break-after-avoid">
+        <h3 className="text-base font-bold uppercase tracking-[0.15em] print:tracking-wider mb-3 text-black border-b border-neutral-300 pb-2 break-after-avoid">
           Skills
         </h3>
 
-        <div className="grid sm:grid-cols-2 grid-cols-1 gap-x-8 gap-y-2">
-          <div className="mb-3 break-inside-avoid">
-            <h4 className="text-lg font-semibold text-black mb-2">
+        <div className="space-y-2 text-sm text-neutral-800 leading-normal">
+          <div className="sm:flex">
+            <h4 className="w-28 shrink-0 font-semibold text-black">
               Development
             </h4>
-            <div className="flex flex-wrap">
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                TypeScript
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                JavaScript
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                Python
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                Java
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                C++
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                React
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                Next.js
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                HTML5
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                CSS
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                Tailwind
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                Node.js
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                API Development
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                E-commerce
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                ROS
-              </span>
-            </div>
+            <p>
+              TypeScript, JavaScript, Python, Java, SQL, Node.js, React,
+              Next.js, API Development, Sanity, Algolia, E-commerce
+            </p>
           </div>
 
-          <div className="mb-3 break-inside-avoid">
-            <h4 className="text-lg font-semibold text-black mb-2">
-              Cloud &amp; DevOps
-            </h4>
-            <div className="flex flex-wrap">
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                AWS
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                CloudFormation
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                CI/CD
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                Docker
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                Vercel
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                Digital Ocean
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                Security
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                On-Call
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                Agile/Scrum
-              </span>
-            </div>
+          <div className="sm:flex">
+            <h4 className="w-28 shrink-0 font-semibold text-black">Cloud</h4>
+            <p>
+              AWS (EC2, Lambda, Elastic Beanstalk, S3, SQS, IAM, CloudWatch,
+              CloudFormation, CodePipeline, CodeBuild, CodeDeploy, CodeCommit),
+              Vercel, DigitalOcean, Serverless, Infrastructure as Code
+            </p>
           </div>
 
-          <div className="mb-3 break-inside-avoid">
-            <h4 className="text-lg font-semibold text-black mb-2">
-              Tools &amp; Services
-            </h4>
-            <div className="flex flex-wrap">
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                LLMs
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                Git
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                Headless CMS
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                Algolia
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                VS Code
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                IntelliJ IDEA
-              </span>
-            </div>
+          <div className="sm:flex">
+            <h4 className="w-28 shrink-0 font-semibold text-black">DevOps</h4>
+            <p>
+              CI/CD, GitHub Actions, Docker, Linux, Git, On-Call, Agile/Scrum
+            </p>
           </div>
 
-          <div className="mb-3 break-inside-avoid">
-            <h4 className="text-lg font-semibold text-black mb-2">
-              Design &amp; Research
-            </h4>
-            <div className="flex flex-wrap">
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                UI Design
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                UX Design
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                Prototyping
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                User Research
-              </span>
-              <span className="px-2 py-1 border border-neutral-300 text-black text-xs rounded-sm mr-2 mb-2">
-                Human Factors
-              </span>
-            </div>
+          <div className="sm:flex">
+            <h4 className="w-28 shrink-0 font-semibold text-black">AI</h4>
+            <p>
+              Claude Code, Claude, LLMs, MCP, Agentic Coding, Prompt
+              Engineering, Context Engineering, AI Code Review
+            </p>
           </div>
         </div>
       </div>
 
       {/* Education Section */}
       <div className="mb-8">
-        <h3 className="text-base font-bold uppercase tracking-[0.15em] mb-3 text-black border-b border-neutral-300 pb-2 break-after-avoid">
+        <h3 className="text-base font-bold uppercase tracking-[0.15em] print:tracking-wider mb-3 text-black border-b border-neutral-300 pb-2 break-after-avoid">
           Education
         </h3>
 
@@ -366,12 +279,12 @@ const ResumeContent = () => {
           <ul className="text-sm text-neutral-800 space-y-1 pl-4 list-disc leading-normal">
             <li>
               Master&apos;s Project, &quot;Therabot UI&quot;: designed and built
-              a human-friendly interface for Therabot, a robotic therapy dog for
+              a user-friendly interface for Therabot, a robotic therapy dog for
               children
             </li>
             <li>
-              Researched under Prof. Cindy Bethel, co-authoring peer-reviewed
-              publications
+              Researched under Prof. Cindy Bethel, co-authoring two
+              peer-reviewed publications
             </li>
             <li>
               Completed a directed study with Prof. Chris Archibald, migrating
@@ -400,8 +313,7 @@ const ResumeContent = () => {
           </div>
           <ul className="text-sm text-neutral-800 space-y-1 pl-4 list-disc leading-normal">
             <li>
-              Member of the Social, Therapeutic, and Robotic Systems Lab (STaRS
-              Lab)
+              Member of the Social, Therapeutic, and Robotic Systems (STaRS) Lab
             </li>
           </ul>
         </div>
