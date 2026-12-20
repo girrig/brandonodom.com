@@ -83,6 +83,9 @@ const ContactForm = () => {
         </div>
       </div>
 
+      {/* Honeypot, only spam bots fill this in */}
+      <input name="website" type="text" className="hidden" />
+
       <div className="flex justify-center">
         <button
           type="submit"

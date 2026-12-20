@@ -30,6 +30,12 @@ export async function sendContactMessage(
 
   const values = { name, email, message };
 
+  // Only bots fill in the honeypot, so report success and send nothing
+  if (formData.get("website")) {
+    console.log("Contact form: honeypot blocked", values);
+    return { status: "success", message: "Your message has been sent." };
+  }
+
   if (!name || !email || !message) {
     return { status: "error", message: "Please fill in all fields.", values };
   }
