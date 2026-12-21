@@ -10,17 +10,15 @@ yarn dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Server Requirements
+## Deploying
 
-This project uses puppeteer to generate the resume PDF at runtime, which downloads and runs a real Chrome binary. Chrome requires system-level libraries that Debian's base install does not ship. Install them once on a fresh server before the first deploy:
+Pushing to `main` builds the site on GitHub and sends the result to the server,
+which only runs it (see `.github/workflows/deploy.yml`). The server needs Node,
+pm2, and the `.env` described below.
 
-```bash
-sudo apt-get install -y \
-  unzip \
-  libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
-  libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libgbm1 \
-  libpango-1.0-0 libcairo2 libasound2 libxshmfence1
-```
+The workflow also needs a `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` secret on GitHub,
+which keeps the contact form working across deploys. Create it once with
+`openssl rand -base64 32`.
 
 ## Contact Form / Email Setup
 
@@ -47,9 +45,9 @@ every server. Without them, the form shows an error and sends nothing.
 
 ### 2. Configure the environment
 
-Both locally and on the server, the values live in a `.env` file in the project
-root. It is git-ignored, so it stays on the machine and never lands in the repo,
-and Next.js reads it automatically on start. Create it by copying the example
+The values live in a `.env` file: in the project root locally, and in the deploy
+folder on the server. It is git-ignored, so it stays on the machine and never lands
+in the repo, and Next.js reads it automatically on start. Create it by copying the example
 and filling in your real values:
 
 ```bash
@@ -57,10 +55,14 @@ cp .env.example .env
 nano .env   # set GMAIL_USER and GMAIL_APP_PASSWORD
 ```
 
-Locally, `yarn dev` picks it up. On the server, rebuild and restart so the
-running process re-reads it:
+Locally, `yarn dev` picks it up. On the server, restart so the running
+process re-reads it:
 
 ```bash
-yarn build
 pm2 restart brandonodom.com
 ```
+
+## To-Do
+
+- Move this project and the server to Node 24 before Node 22 reaches end of
+  life on April 30, 2027.

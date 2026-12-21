@@ -1,38 +1,80 @@
-name: Pull and Restart via SSH
+name: Build and Deploy
 on:
   push:
     branches: [ main ]  # Trigger on push to main branch
   workflow_dispatch:    # Allow manual triggering
+
+concurrency: deploy     # One deploy at a time
+
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    
+    defaults:
+      run:
+        working-directory: brandonodom.com
+
     steps:
+    - uses: actions/checkout@v7
+
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 22  # Same major version as the server
+
+    - run: yarn install --frozen-lockfile
+    - run: yarn lint
+
+    - run: yarn build
+      env:
+        # Keeps the contact form working in tabs that were opened before a deploy
+        NEXT_SERVER_ACTIONS_ENCRYPTION_KEY: ${{ secrets.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY }}
+
+    # Writes to public/, so it has to run before the copy below
+    - run: yarn generate:pdf
+
+    - name: Add the files standalone leaves out
+      run: |
+        cp -r public .next/standalone/
+        cp -r .next/static .next/standalone/.next/
+
     - name: Setup SSH key
-      uses: webfactory/ssh-agent@v0.8.0
+      uses: webfactory/ssh-agent@v0.10.0
       with:
         ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
-    
+
     - name: Add host key to known hosts
       run: |
         mkdir -p ~/.ssh
         ssh-keyscan "${{ secrets.DROPLET_IP }}" >> ~/.ssh/known_hosts
-    
-    - name: SSH, Pull and Restart
-      # System packages required by puppeteer are installed manually on the server; see README.md > Server Requirements
+
+    - name: Send to server and restart
       # nvm: non-interactive SSH skips .bashrc, so nvm must be sourced explicitly and the default Node version activated
-      # generate:pdf runs before the restart: `next start` snapshots public/ at startup, so the
-      # PDF has to be on disk first. It starts its own short-lived server against the fresh build.
+      # HOSTNAME: only accept connections from nginx on the same machine
       run: |
-        ssh ${{ secrets.DROPLET_USER }}@${{ secrets.DROPLET_IP }} '
-          cd ${{ secrets.DEPLOY_PATH }} &&
-          git pull origin main &&
-          cd brandonodom.com &&
-          source ~/.nvm/nvm.sh &&
-          nvm use default &&
-          yarn install --frozen-lockfile &&
-          yarn lint &&
-          yarn build &&
-          yarn generate:pdf &&
-          (pm2 restart brandonodom.com || pm2 start yarn --name "brandonodom.com" -- start)
+        tar -cz -C .next/standalone . | ssh ${{ secrets.DROPLET_USER }}@${{ secrets.DROPLET_IP }} '
+          set -e
+          cd ${{ secrets.DEPLOY_PATH }}
+
+          rm -rf new
+          mkdir -p new live
+          tar -xz -C new
+          ln -s ../.env new/.env
+
+          source ~/.nvm/nvm.sh
+          nvm use default
+
+          rm -rf previous
+          mv live previous
+          mv new live
+          pm2 restart brandonodom.com || PORT=3000 HOSTNAME=127.0.0.1 pm2 start live/server.js --name brandonodom.com
+
+          # Go back to the previous version if the new one does not answer
+          if ! curl -fs --retry 10 --retry-delay 1 --retry-connrefused -o /dev/null 127.0.0.1:3000; then
+            mv live new
+            mv previous live
+            pm2 restart brandonodom.com
+            exit 1
+          fi
         '

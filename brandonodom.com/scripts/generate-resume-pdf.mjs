@@ -71,9 +71,9 @@ async function render(url) {
 const existing = process.env.PDF_ORIGIN;
 const origin = existing ?? `http://localhost:${PORT}`;
 
-// Own server on its own port: during a deploy the previous build is still
-// serving on the usual one, and would render the old resume. Next's entrypoint
-// is spawned directly rather than via the .bin shim, so kill() hits one process.
+// Own server on its own port, so it never clashes with a running dev server.
+// Next's entrypoint is spawned directly rather than via the .bin shim, so
+// kill() hits one process.
 const server = existing
   ? null
   : spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", PORT], {
